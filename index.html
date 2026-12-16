@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Городские контакты</title>
+  <style>
+:root{--bg:#fbf2de;--ink:#342524;--paper:#fffaf0;--line:#c6a385;--accent:#a1332d;--accent-text:#fff;--font:Georgia,serif;--muted:#595875}
+
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--font);min-height:100vh}
+.content{min-width:0}p,h2,h3{margin:0 0 8px}h2{font-size:1.18rem}h3{font-size:1.03rem}
+button,input,textarea,select{font:inherit}button{cursor:pointer;padding:7px 12px;color:var(--accent-text);background:var(--accent);border:1px solid var(--accent)}
+button.secondary{color:var(--ink);background:var(--paper);border-color:var(--line)}
+button[disabled]{opacity:.54}button[aria-pressed=true]{outline:2px solid #e79043;outline-offset:1px}
+label{font-weight:600;display:block;margin-bottom:4px}input,textarea,select{padding:8px 10px;color:var(--ink);background:var(--paper);border:1px solid var(--line);max-width:100%}
+input:not([type=checkbox]),textarea{width:100%}textarea{display:block;resize:vertical;margin-bottom:10px}
+.panel,.card,form,article{background:var(--paper);border:1px solid var(--line);padding:14px;margin:0 0 11px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.row input:not([type=checkbox]){width:auto;min-width:150px;flex:1}
+.grid,.entities,#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:10px}.entities>article{min-width:0}
+.error{color:#bf393c}.muted{color:var(--muted,#5b687a)}.error:empty,.muted:empty{display:none}.invalid{border:2px solid #dc5b55}.valid{border:2px solid #21834f}
+body[data-design="terminal"] .error{color:#ffa59a}.passed{color:#28864e}body[data-design="terminal"] .passed{color:#8febb4}
+img{max-width:100%}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:14px/1.38 Consolas,monospace}
+table{width:100%;border-collapse:collapse;font-size:.86rem}th,td{text-align:left;padding:7px;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}
+.warn{background:#ecd6a7;color:#412d0f}.error td{background:#eed1d0;color:#6b2323}body[data-design="terminal"] .error td{background:#482a43;color:#ffc9d0}
+mark{background:#ffc84e;color:#29210c}small{display:block}.tag{padding:2px 6px;border:1px solid var(--line)}
+.task-text{cursor:pointer}.done .task-text{text-decoration:line-through;color:var(--muted,#888)}
+.register-grid,.post-input,.publish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
+.field ul{padding:0;list-style:none}.overlay{position:fixed;inset:0;background:#0007;display:grid;place-items:center}.modal{background:var(--paper);padding:20px;border:1px solid var(--line);max-width:92vw}
+@media(max-width:680px){.grid,#list{grid-template-columns:1fr!important}.content{padding:17px}.register-grid{grid-template-columns:1fr 1fr}}
+
+
+.mast{position:relative;background:#a1332d;color:white;padding:25px max(4vw,28px);border-bottom:10px solid #e8ba69}
+.mast h1{margin:0;font:700 clamp(1.9rem,5vw,3.4rem)/1.04 Georgia,serif}
+.content{max-width:1150px;margin:22px auto;padding:0 24px}
+.row{column-gap:13px}.content form,.panel,.content article,.content #list>div{border:1px solid #c6a385;border-radius:0;background:#fffaf0;padding:15px}
+body[data-work="06"] .content{display:grid;grid-template-columns:minmax(260px,1fr) minmax(280px,1.35fr);gap:18px}
+body[data-work="06"] #task-list{padding:0;margin:0;list-style:none}body[data-work="06"] #task-list li{display:flex;justify-content:space-between;align-items:center;background:var(--paper);padding:11px 8px;margin-bottom:8px;border-bottom:2px solid #a1332d}
+body.dark{--bg:#271d19;--paper:#3b2b23;--ink:#f8eddb;--line:#aa8065;--accent:#e89983;--accent-text:#271811}
+body.dark .content form{background:#3b2b23}
+body[data-work="07"] #results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-work="07"] img{width:125px;height:110px;object-fit:contain;float:right}
+body[data-work="08"] #posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body[data-work="08"] #posts article{border-top:5px solid #a1332d}
+body[data-work="09"] #list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-work="09"] #list>div{cursor:pointer;overflow-wrap:anywhere}body[data-work="09"] #list img{float:right}
+body[data-work="10"] .work-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:16px}
+body[data-work="10"] .entities>section{border-bottom:2px dotted #a1332d;padding:8px}
+body[data-work="11"] #stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}body[data-work="11"] #stats>p{margin:0;padding:8px 10px;background:#f3e5cd}
+body[data-work="12"] #signup{border-left:10px solid #a1332d}.shade{position:fixed;inset:0;display:grid;place-items:center;background:#533029aa}
+.shade section{background:#fffaf0;padding:23px;border:2px solid #a1332d;max-width:92vw;min-width:min(360px,92vw)}
+.shade dl{display:grid;grid-template-columns:auto 1fr;gap:8px}.shade dd{margin:0}
+@media(max-width:710px){body[data-work="06"] .content,body[data-work="10"] .work-grid{display:block}body[data-work="09"] #list{grid-template-columns:repeat(2,minmax(130px,1fr))}}
+  </style>
+  <script src="app.js" defer></script>
+</head>
+<body data-design="print" data-work="09">
+<main class="project-09">
+  <header class="mast"><h1>Городские контакты</h1></header><div class="content">
+<div class="panel"><label for="search">Имя или фамилия</label><input type="search" id="search" autocomplete="off"></div>
+  <p id="message" aria-live="polite"></p>
+  <div id="list" class="directory"></div>
+  <p class="more"><button id="more" type="button">Загрузить ещё</button></p>
+</div></main>
+</body>
+</html>
